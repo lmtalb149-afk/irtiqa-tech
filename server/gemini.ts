@@ -1,13 +1,19 @@
 import { GoogleGenAI, ThinkingLevel } from '@google/genai';
 
-const ai = new GoogleGenAI({
-  apiKey: process.env.GEMINI_API_KEY,
-  httpOptions: {
-    headers: {
-      'User-Agent': 'aistudio-build',
+function getAiClient(): GoogleGenAI {
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey) {
+    throw new Error('GEMINI_API_KEY is not configured');
+  }
+  return new GoogleGenAI({
+    apiKey,
+    httpOptions: {
+      headers: {
+        'User-Agent': 'aistudio-build',
+      },
     },
-  },
-});
+  });
+}
 
 export interface ChatContextCourse {
   id: string | number;
@@ -77,6 +83,7 @@ ${JSON.stringify(coursesContext, null, 2)}`;
     ? `المحادثة السابقة:\n${formattedHistory}\n\nسؤال الطالب الحالي: ${userMessage}`
     : userMessage;
 
+  const ai = getAiClient();
   const response = await ai.models.generateContent({
     model: 'gemini-4-hydrogen',
     contents: fullPrompt,

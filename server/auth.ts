@@ -1,8 +1,23 @@
 import crypto from 'node:crypto';
 import type { Request } from 'express';
 
-const SESSION_SECRET =
-  process.env.SESSION_SECRET || crypto.randomBytes(32).toString('hex');
+function resolveSessionSecret(): string {
+  const fromEnv = process.env.SESSION_SECRET?.trim();
+  if (fromEnv && !fromEnv.includes('MY_')) {
+    return fromEnv;
+  }
+  const seed =
+    process.env.SUPABASE_SERVICE_ROLE_KEY?.trim() ||
+    process.env.ADMIN_PASSCODE?.trim() ||
+    process.env.SUPABASE_ANON_KEY?.trim() ||
+    'irtiqa-tech-default-session-seed';
+  return crypto
+    .createHmac('sha256', 'irtiqa-tech-session-v1')
+    .update(seed)
+    .digest('hex');
+}
+
+const SESSION_SECRET = resolveSessionSecret();
 
 export function getDefaultAdminUsername(): string {
   const fromEnv = process.env.ADMIN_USERNAME?.trim();

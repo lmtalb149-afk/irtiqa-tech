@@ -16,12 +16,18 @@ function cleanEnvValue(val: string | undefined): string {
 const DEFAULT_SUPABASE_URL = 'https://eawvnzmcdbaakvruhone.supabase.co';
 const DEFAULT_SUPABASE_ANON_KEY = 'sb_publishable_DvSKLassjbgPru1nck_VjA_jD0c0D7I';
 
-const envUrl = cleanEnvValue(process.env.SUPABASE_URL);
+const envUrl =
+  cleanEnvValue(process.env.SUPABASE_URL) ||
+  cleanEnvValue(process.env.VITE_SUPABASE_URL) ||
+  cleanEnvValue(process.env.NEXT_PUBLIC_SUPABASE_URL);
 export const SUPABASE_URL =
   envUrl && envUrl.startsWith('http') ? envUrl : DEFAULT_SUPABASE_URL;
 
 const envServiceKey = cleanEnvValue(process.env.SUPABASE_SERVICE_ROLE_KEY);
-const envAnonKey = cleanEnvValue(process.env.SUPABASE_ANON_KEY);
+const envAnonKey =
+  cleanEnvValue(process.env.SUPABASE_ANON_KEY) ||
+  cleanEnvValue(process.env.VITE_SUPABASE_ANON_KEY) ||
+  cleanEnvValue(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY);
 
 export const SUPABASE_ANON_KEY = envAnonKey || DEFAULT_SUPABASE_ANON_KEY;
 
