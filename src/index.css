@@ -1,0 +1,123 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    background-color: #FFFFFF;
+    color: #0B1D3A;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: 'Cairo', 'IBM Plex Sans Arabic', system-ui, sans-serif;
+    text-wrap: balance;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+.irtiqa-watermark-layer {
+  position: fixed;
+  inset: -45%;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url('/assets/logo-transparent.png');
+  background-repeat: repeat;
+  background-size: 240px auto;
+  transform: rotate(-22deg);
+}
+
+.irtiqa-btn {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.irtiqa-btn:hover {
+  transform: scale(1.04);
+  background-color: #FFC91F;
+  color: #0B1D3A;
+  border-color: #FFC91F;
+  box-shadow: 0 8px 22px rgba(255, 201, 31, 0.38);
+}
+
+.irtiqa-btn:active {
+  transform: scale(0.96);
+}
+
+.irtiqa-btn-navy:hover {
+  transform: scale(1.04);
+  background-color: #0B1D3A;
+  color: #FFFFFF;
+  border-color: #FFC91F;
+  box-shadow: 0 8px 22px rgba(11, 29, 58, 0.28);
+}
+
+.irtiqa-btn-purple:hover {
+  transform: scale(1.05);
+  background-color: #0B1D3A;
+  color: #FFFFFF;
+  border-color: #7C5CFF;
+  box-shadow: 0 8px 22px rgba(124, 92, 255, 0.32);
+}
+
+.admin-tab-btn {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.admin-tab-btn:hover {
+  background-color: #0B1D3A;
+  color: #FFFFFF;
+  border-color: #0B1D3A;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(11, 29, 58, 0.16);
+}
+
+.admin-tab-btn:active {
+  transform: scale(0.96);
+}
+
+.admin-tab-btn-active {
+  background-color: #FFC91F;
+  color: #0B1D3A;
+  border-color: #FFC91F;
+  box-shadow: 0 6px 18px rgba(255, 201, 31, 0.38);
+}
+
+.admin-tab-btn-active:hover {
+  background-color: #FFC91F;
+  color: #0B1D3A;
+  border-color: #FFC91F;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.irtiqa-water-btn {
+  background-color: rgba(11, 29, 58, 0.95);
+  border: 2px solid #FFC91F;
+  color: #FFFFFF;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.75);
+  box-shadow: 0 6px 18px rgba(11, 29, 58, 0.45);
+}

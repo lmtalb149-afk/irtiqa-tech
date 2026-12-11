@@ -1,0 +1,6 @@
+{
+  "name": "Irtiqa Tech - ارتقاء تك",
+  "description": "منصة ارتقاء تك (Irtiqa Tech) التعليمية المتخصصة في برامج ودورات الذكاء الاصطناعي أون لاين.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
